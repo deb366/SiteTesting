@@ -24,7 +24,7 @@ const POSTS = [
     title: "What is the most unique quality of a Person",
     summary: "Even people shd create it and not find anywhere",
     body: `
-     What a person becomes are based on the feedback he received as the outcome of the actions from him.
+     What a person becomes are based on the feedback he received as the outcome of the actions from him
     `
   }
 ];

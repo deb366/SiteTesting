@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Views</title>
+  <style>
+    :root { --bg: #0f1115; --card: #171a21; --text: #e6e8ee; --muted: #9aa3b2; --accent: #58a6ff; --border: #262b36; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+    .container { max-width: 740px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+    header { border-bottom: 1px solid var(--border); padding-bottom: 1.25rem; margin-bottom: 2rem; }
+    header h1 { margin: 0; font-size: 1.6rem; cursor: pointer; }
+    header p { margin: 0.35rem 0 0; color: var(--muted); font-size: 0.95rem; }
+    .post-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1.25rem 1.5rem; margin-bottom: 1rem; cursor: pointer; transition: border-color 0.15s; }
+    .post-card:hover { border-color: var(--accent); }
+    .post-card h2 { margin: 0 0 0.35rem; font-size: 1.2rem; }
+    .meta { font-size: 0.85rem; color: var(--muted); margin-bottom: 0.5rem; }
+    .back-btn { background: none; border: 1px solid var(--border); color: var(--text); padding: 0.4rem 0.85rem; border-radius: 6px; cursor: pointer; margin-bottom: 1.5rem; }
+    .back-btn:hover { border-color: var(--accent); }
+    article h2 { margin-top: 0; font-size: 1.75rem; line-height: 1.25; }
+    article code { background: #222733; padding: 0.15rem 0.35rem; border-radius: 4px; font-size: 0.9em; }
+    #comments { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1 onclick="goHome()">My Views</h1>
+      <p>Thoughts, notes, and open discussion.</p>
+    </header>
+    <main id="app"></main>
+  </div>
+
+  <script src="posts.js"></script>
+  <script>
+    const app = document.getElementById("app");
+
+    // Giscus config (from https://giscus.app)
+    const GISCUS_CONFIG = {
+      repo: "YOUR_GITHUB_USERNAME/YOUR_REPO_NAME",
+      repoId: "REPLACE_WITH_YOUR_REPO_ID",
+      category: "General",
+      categoryId: "REPLACE_WITH_YOUR_CATEGORY_ID"
+    };
+
+    function goHome() {
+      history.pushState({}, "", window.location.pathname);
+      renderList();
+    }
+
+    function openPost(id) {
+      history.pushState({}, "", `?post=${encodeURIComponent(id)}`);
+      renderPost(id);
+    }
+
+    function renderList() {
+      app.innerHTML = POSTS.map(post => `
+        <div class="post-card" onclick="openPost('${post.id}')">
+          <div class="meta">${post.date}</div>
+          <h2>${post.title}</h2>
+          <p style="margin:0;color:var(--muted)">${post.summary}</p>
+        </div>
+      `).join("");
+    }
+
+    function loadComments(postId) {
+      const container = document.getElementById("comments");
+      const script = document.createElement("script");
+      script.src = "https://giscus.app/client.js";
+      script.setAttribute("data-repo", GISCUS_CONFIG.repo);
+      script.setAttribute("data-repo-id", GISCUS_CONFIG.repoId);
+      script.setAttribute("data-category", GISCUS_CONFIG.category);
+      script.setAttribute("data-category-id", GISCUS_CONFIG.categoryId);
+      script.setAttribute("data-mapping", "specific");
+      script.setAttribute("data-term", postId);
+      script.setAttribute("data-reactions-enabled", "1");
+      script.setAttribute("data-input-position", "top");
+      script.setAttribute("data-theme", "dark");
+      script.setAttribute("data-lang", "en");
+      script.crossOrigin = "anonymous";
+      script.async = true;
+      container.appendChild(script);
+    }
+
+    function renderPost(id) {
+      const post = POSTS.find(p => p.id === id);
+      if (!post) return renderList();
+
+      app.innerHTML = `
+        <button class="back-btn" onclick="goHome()">← All Posts</button>
+        <article>
+          <div class="meta">${post.date}</div>
+          <h2>${post.title}</h2>
+          <div>${post.body}</div>
+        </article>
+        <section id="comments">
+          <h3 style="margin-top:0">Comments</h3>
+        </section>
+      `;
+      loadComments(post.id);
+    }
+
+    function router() {
+      const id = new URLSearchParams(window.location.search).get("post");
+      id ? renderPost(id) : renderList();
+    }
+
+    window.addEventListener("popstate", router);
+    router();
+  </script>
+</body>
+</html>

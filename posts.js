@@ -17,5 +17,14 @@ const POSTS = [
     body: `
      Just testing if the normal text working
     `
+  },
+    {
+    id: "Most-learned-lesson",
+    date: "2026-12-27",
+    title: "What is the most unique quality of a Person",
+    summary: "Even people shd create it and not find anywhere",
+    body: `
+     What a person becomes are based on the feedback he received as the outcome of the actions from him.
+    `
   }
 ];

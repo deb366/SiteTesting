@@ -15,7 +15,7 @@ const POSTS = [
     title: "Second Post Example",
     summary: "A short summary shown on the home feed.",
     body: `
-      <p>Write your full view here using standard HTML tags like <code>&lt;p&gt;</code>, <code>&lt;h3&gt;</code>, <code>&lt;ul&gt;</code>, and <code>&lt;blockquote&gt;</code>.</p>
+     Just testing if the normal text working
     `
   }
 ];

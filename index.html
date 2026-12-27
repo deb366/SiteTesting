@@ -36,12 +36,12 @@
   <script>
     const app = document.getElementById("app");
 
-  const GISCUS_CONFIG = {
-  repo: "deb366/SiteTesting",
-  repoId: "R_kgDOWj0kjw",
-  category: "General",
-  categoryId: "DIC_kwDOWj0kj84DOgpV"
-};
+    const GISCUS_CONFIG = {
+      repo: "deb366/SiteTesting",
+      repoId: "R_kgDOWj0kjw",
+      category: "General",
+      categoryId: "DIC_kwDOWj0kj84DOgpV"
+    };
 
     function goHome() {
       history.pushState({}, "", window.location.pathname);
@@ -91,7 +91,7 @@
         <article>
           <div class="meta">${post.date}</div>
           <h2>${post.title}</h2>
-          <div>${<div style="white-space: pre-line;">${post.body}</div>}</div>
+          <div style="white-space: pre-line;">${post.body}</div>
         </article>
         <section id="comments">
           <h3 style="margin-top:0">Comments</h3>
